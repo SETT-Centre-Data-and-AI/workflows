@@ -1,3 +1,10 @@
+## v0.15.0 (2026-12-06)
+
+### Feat
+
+- **workflows**: allow opting out of Poetry smoke test
+- **orchestrator**: normalize repository names for case-insensitive routing
+
 ## v0.14.0 (2026-12-06)
 
 ### Feat

@@ -56,6 +56,9 @@ on:
       uv-no-cache:
         required: false
         type: string
+      poetry-smoke-test:
+        required: false
+        type: string
     outputs:
 
       # Package
@@ -97,6 +100,8 @@ on:
         value: ${{ jobs.export-env.outputs.SYNC_TO_PUBLIC }}
       UV_NO_CACHE:
         value: ${{ jobs.export-env.outputs.UV_NO_CACHE }}
+      POETRY_SMOKE_TEST:
+        value: ${{ jobs.export-env.outputs.POETRY_SMOKE_TEST }}
 
 
 
@@ -139,6 +144,7 @@ env:
   PUBLISH_ON_RELEASE_RAW: ${{ inputs.publish-on-release || vars.PUBLISH_ON_RELEASE || 'false' }}
   SYNC_TO_PUBLIC_RAW: ${{ inputs.sync-to-public || vars.SYNC_TO_PUBLIC || 'false' }}
   UV_NO_CACHE_RAW: ${{ inputs.uv-no-cache || 'false' }}
+  POETRY_SMOKE_TEST_RAW: ${{ inputs.poetry-smoke-test || 'true' }}
 # =================
 # End Manual Config
 # =================
@@ -173,6 +179,7 @@ jobs:
       PUBLISH_ON_RELEASE: ${{ steps.set.outputs.PUBLISH_ON_RELEASE }}
       SYNC_TO_PUBLIC: ${{ steps.set.outputs.SYNC_TO_PUBLIC }}
       UV_NO_CACHE: ${{ steps.set.outputs.UV_NO_CACHE }}
+      POETRY_SMOKE_TEST: ${{ steps.set.outputs.POETRY_SMOKE_TEST }}
 
 
     steps:
@@ -182,7 +189,7 @@ jobs:
         default_test_matrix='{"include":[{"os":"ubuntu-latest","python-version":"3.11"},{"os":"ubuntu-latest","python-version":"3.12"},{"os":"ubuntu-latest","python-version":"3.13"},{"os":"windows-latest","python-version":"3.13"}]}'
 
         normalize_repo_ref() {
-          local repo="$1"
+          local repo="${1,,}"
           repo="${repo#https://}"
           repo="${repo#http://}"
           repo="${repo#ssh://}"
@@ -221,6 +228,11 @@ jobs:
           echo "UV_NO_CACHE must be 'true' or 'false'."
           exit 1
         fi
+        poetry_smoke_test="${POETRY_SMOKE_TEST_RAW,,}"
+        if [ "$poetry_smoke_test" != "true" ] && [ "$poetry_smoke_test" != "false" ]; then
+          echo "POETRY_SMOKE_TEST must be 'true' or 'false'."
+          exit 1
+        fi
 
         # Package
         echo "PACKAGE_NAME=$package_name" >> "$GITHUB_OUTPUT"
@@ -249,3 +261,4 @@ jobs:
         echo "PUBLISH_ON_RELEASE=$publish_on_release" >> "$GITHUB_OUTPUT"
         echo "SYNC_TO_PUBLIC=$sync_to_public" >> "$GITHUB_OUTPUT"
         echo "UV_NO_CACHE=$uv_no_cache" >> "$GITHUB_OUTPUT"
+        echo "POETRY_SMOKE_TEST=$poetry_smoke_test" >> "$GITHUB_OUTPUT"

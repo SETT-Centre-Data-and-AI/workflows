@@ -78,6 +78,10 @@ on:
         required: false
         type: string
         default: 'false'
+      poetry-smoke-test:
+        required: false
+        type: string
+        default: 'true'
 
 permissions:
   contents: write
@@ -104,6 +108,7 @@ jobs:
       publish-on-release: ${{ inputs.publish-on-release }}
       sync-to-public: ${{ inputs.sync-to-public }}
       uv-no-cache: ${{ inputs.uv-no-cache }}
+      poetry-smoke-test: ${{ inputs.poetry-smoke-test }}
 
   route:
     name: Route
@@ -179,6 +184,9 @@ jobs:
         HEAD_REF="${CALLER_HEAD_REF:-$CTX_HEAD_REF}"
         REF_NAME="${CALLER_REF_NAME:-$CTX_REF_NAME}"
         REPOSITORY_NAME="${CALLER_REPOSITORY:-$GITHUB_REPOSITORY}"
+        REPOSITORY_NAME="${REPOSITORY_NAME,,}"
+        PRIVATE_REPO="${PRIVATE_REPO,,}"
+        PUBLIC_REPO="${PUBLIC_REPO,,}"
         PR_MERGED="${CALLER_PR_MERGED:-$CTX_PR_MERGED}"
 
         if [ "$REPOSITORY_NAME" = "SETT-Centre-Data-and-AI/workflows" ] || [ "$REPOSITORY_NAME" = "SETT-Centre-Data-and-AI/workflows_development" ]; then
@@ -281,6 +289,7 @@ jobs:
       publish-python-version: ${{ needs.env-config.outputs.PUBLISH_PYTHON_VERSION }}
       publish-on-release: ${{ needs.env-config.outputs.PUBLISH_ON_RELEASE }}
       uv-no-cache: ${{ needs.env-config.outputs.UV_NO_CACHE }}
+      poetry-smoke-test: ${{ needs.env-config.outputs.POETRY_SMOKE_TEST }}
 
   run-ensure-release-source:
     name: Validate Source

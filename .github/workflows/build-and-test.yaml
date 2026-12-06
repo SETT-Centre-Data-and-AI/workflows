@@ -54,6 +54,10 @@ on:
         required: false
         type: string
         default: 'false'
+      poetry-smoke-test:
+        required: false
+        type: string
+        default: 'true'
 
 jobs:
   build-and-smoke-test:
@@ -90,10 +94,14 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
 
-    - name: Install UV, Poetry, and tooling
+    - name: Install UV and tooling
       run: |
         python -m pip install --upgrade pip
-        pip install uv poetry build pytest
+        pip install uv build pytest
+
+    - name: Install Poetry
+      if: inputs.poetry-smoke-test == 'true'
+      run: pip install poetry
 
     - name: Validate package inputs
       run: |
@@ -112,10 +120,11 @@ jobs:
         python -m build
 
     - name: Run Pre-Install Script Before Poetry Install
-      if: hashFiles('.github/workflows/pre-install.sh') != ''
+      if: inputs.poetry-smoke-test == 'true' && hashFiles('.github/workflows/pre-install.sh') != ''
       run: bash .github/workflows/pre-install.sh
 
     - name: Install Package (Poetry)
+      if: inputs.poetry-smoke-test == 'true'
       run: |
         poetry install
         poetry run python -m pip show "$PACKAGE_SLUG" > /dev/null

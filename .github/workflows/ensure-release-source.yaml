@@ -61,7 +61,9 @@ jobs:
 
     - name: Validate Allowed Source->Target Route
       run: |
-        repo="$GITHUB_REPOSITORY"
+        repo="${GITHUB_REPOSITORY,,}"
+        PUBLIC_REPO="${PUBLIC_REPO,,}"
+        PRIVATE_REPO="${PRIVATE_REPO,,}"
         base="${{ github.base_ref }}"
         head="${{ github.head_ref }}"
 
