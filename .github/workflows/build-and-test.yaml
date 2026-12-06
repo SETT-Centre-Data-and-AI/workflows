@@ -50,6 +50,10 @@ on:
       publish-on-release:
         required: false
         type: string
+      uv-no-cache:
+        required: false
+        type: string
+        default: 'false'
 
 jobs:
   build-and-smoke-test:
@@ -75,6 +79,7 @@ jobs:
       PACKAGE_SLUG: ${{ inputs.package-slug }}
       PRIVATE_REPO: ${{ inputs.private-repo }}
       PRIVATE_REPO_MAIN_BRANCH: ${{ inputs.private-repo-main-branch }}
+      UV_NO_CACHE: ${{ inputs.uv-no-cache }}
 
     steps:
     - name: Checkout Code
@@ -158,6 +163,7 @@ jobs:
       PACKAGE_SLUG: ${{ inputs.package-slug }}
       PRIVATE_REPO: ${{ inputs.private-repo }}
       PRIVATE_REPO_MAIN_BRANCH: ${{ inputs.private-repo-main-branch }}
+      UV_NO_CACHE: ${{ inputs.uv-no-cache }}
 
     steps:
     - name: Checkout Code
