@@ -74,6 +74,10 @@ on:
       sync-to-public:
         required: false
         type: string
+      uv-no-cache:
+        required: false
+        type: string
+        default: 'false'
 
 permissions:
   contents: write
@@ -99,6 +103,7 @@ jobs:
       publish-python-version: ${{ inputs.publish-python-version }}
       publish-on-release: ${{ inputs.publish-on-release }}
       sync-to-public: ${{ inputs.sync-to-public }}
+      uv-no-cache: ${{ inputs.uv-no-cache }}
 
   route:
     name: Route
@@ -275,6 +280,7 @@ jobs:
       version-check-python-version: ${{ needs.env-config.outputs.VERSION_CHECK_PYTHON_VERSION }}
       publish-python-version: ${{ needs.env-config.outputs.PUBLISH_PYTHON_VERSION }}
       publish-on-release: ${{ needs.env-config.outputs.PUBLISH_ON_RELEASE }}
+      uv-no-cache: ${{ needs.env-config.outputs.UV_NO_CACHE }}
 
   run-ensure-release-source:
     name: Validate Source

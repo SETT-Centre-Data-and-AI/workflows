@@ -1,3 +1,9 @@
+## v0.14.0 (2026-12-06)
+
+### Feat
+
+- **workflows**: add opt-in UV cache bypass
+
 ## v0.13.0 (2026-11-05)
 
 ### Fix
